@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird</title>
+    <link rel="stylesheet" href="../Games/FlappyBird.css">
+    <link rel="icon" href="../Games/Image/birdGif.jpg">
+</head>
+<body>
+    <div class="game">
+        <div class="bird"></div>
+        <div class="pipe top"></div>
+        <div class="pipe bottom"></div>
+        <div class="pipe top"></div>
+        <div class="pipe bottom"></div>
+        <div class="pipe top"></div>
+        <div class="pipe bottom"></div>
+        <h2 class="gameOver">Game Over</h2>
+
+        <div class="display">
+            <h3 id="point">Point 0</h3>
+            <h3 id="time">Time 0</h3>
+        </div>
+
+        <div class="enemy"></div>
+    </div>
+
+    <div class="menu">
+        <h1>Flappy Bird</h1>
+        <img src="../Games/Image/birdGif.jpg" alt="Img" id="flap">
+        <img src="../Games/Image/birdGif.jpg" alt="Img" id="enem">
+        <img src="../Games/Image/pipe.jpg" alt="Img" id="pip">
+        <div id="play">Play</div>
+        <h3>Record Time 0</h3>
+        <h3>Record Point 0</h3>
+    </div>
+
+    <script src="../Games/FlappyBird.js"></script>
+</body>
+</html>

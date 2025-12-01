@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.game {
+    height: 100vh;
+    background: url('../Games/Image/bird.jpg') 0 100% / cover;
+    animation: bg 5s linear infinite;
+    overflow: hidden;
+    position: relative;
+}
+.game::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: 10s;
+}
+.game.night::after {
+    opacity: 1;
+}
+
+@keyframes bg { 
+    to {
+        background-position-x: -100vw;
+    }
+}
+
+.game .bird {
+    position: absolute;
+    top: 120px;
+    left: 200px;
+    width: 80px;
+    height: 60px;
+    background: url('../Games/Image/birdGif.jpg') no-repeat -6px -9px / 75px 60px;
+    border-radius: 50px;
+    transition: 0.6s;
+}
+
+.game .enemy {
+    position: absolute;
+    top: 120px;
+    right: -100px;
+    width: 80px;
+    height: 60px;
+    background: url('../Games/Image/birdGif.jpg') no-repeat -6px -9px / 75px 60px;
+    border-radius: 50px;
+    transition: 1s;
+    scale: -1 1;
+    filter: invert(1) hue-rotate(180deg);
+    animation: pipe 4s linear infinite;
+    transition: 4s;
+}
+
+.game .pipe {
+    position: absolute;
+    right: -140px;
+    width: 140px;
+    height: 30%;
+    background: url('../Games/Image/pipe.jpg') no-repeat center / 100% 100%;
+    transition: 0.1s;
+}
+
+.game .pipe.top {
+    top: 0;
+    scale: 1 -1;
+}
+
+.game .pipe.bottom {
+    bottom: 90px;
+}
+
+@keyframes pipe {
+    to {
+        right: 100%;
+    }
+}
+
+.game .gameOver {
+    position: absolute;
+    color: rgb(7, 10, 146);
+    background: rgb(200, 98, 9);
+    padding: 50px;
+    border-radius: 50px;
+    box-shadow: inset 0px 0px 10px #0009, inset 0px 0px 10px #0009;
+    top: 80%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: 8vw;
+    font-family: sans-serif;
+    text-shadow: -5px 5px 3px #fff, -6px 9px 6px #fff;
+    opacity: 0;
+    transition: 1s;
+}
+
+.game .display {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    position: relative;
+    z-index: 1;       /* sa grum enq orpeszi time bary pipe-eri takic hani */
+}
+
+.game .display h3 {
+    font: bold 3vw cursive;
+    text-shadow: -2px 2px 2px #fff, -3px 5px 4px #000;
+}
+
+.menu {
+    position: fixed;
+    inset: 0;
+    background: #117215;
+    text-align: center;
+    padding-top: 4vw;
+    z-index: 2;
+    transition: 0.5s;
+    clip-path: circle(100%);
+}
+
+.menu h1 {
+    font: bold 7vw cursive;
+    color: #fff;
+    position: absolute;
+    top: -1%;
+    left: 50%;
+    translate: -50%;
+}
+
+.menu #flap {
+    height: 150px;
+    position: absolute;
+    left: 38%;
+    top: 21%;
+    animation: flap 1.2s linear infinite;
+}
+@keyframes flap {
+    50% {
+        translate: -60px;
+    }
+}
+
+.menu #enem {
+    height: 150px;
+    position: absolute;
+    top: 21%;
+    scale: -1 1;
+    filter: invert(1) hue-rotate(180deg);
+    animation: enem 1.2s linear infinite;
+}
+@keyframes enem {
+    50% {
+        translate: 60px;
+    }
+}
+
+.menu #play {
+    position: absolute;
+    bottom: 20.8vw;
+    left: 39%;
+    width: 340px;
+    height: 125px;
+    border-radius: 10px;
+    font: bold 5vw cursive;
+    cursor: pointer;
+    color: #fff;
+    text-shadow:  0px 3px 18px #000;
+    transition: 0.4s;
+}
+.menu #play:hover {
+    scale: 1.3;
+    background: rgb(46, 131, 210);
+    color: rgb(128, 213, 8);
+}
+
+.menu #pip {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50%;
+    height: 29vw;
+}
+
+.menu h3 {
+    position: relative;
+    top: 60%;
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 2vw;
+    text-shadow: 0 2px 4px #000;
+    line-height: 50px;
+}
